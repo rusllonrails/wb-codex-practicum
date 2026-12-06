@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Codex для селлера Wildberries — 9 пошаговых уроков</title><style>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Каталог · Codex для селлера Wildberries</title><style>
 :root{color-scheme:light;--bg:#f4f4ef;--paper:#fff;--ink:#172b35;--muted:#60717a;--line:#dce4e1;--teal:#086f64;--teal-light:#e9f5ee;--violet:#6044a4;--orange:#a45629}
 *{box-sizing:border-box}html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px;line-height:1.6}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #e8ad40;outline-offset:3px}a{color:var(--teal);text-underline-offset:3px}p{margin:12px 0}code{background:#edf1ef;border:1px solid #e0e6e2;border-radius:4px;padding:1px 5px;font-size:.88em;overflow-wrap:anywhere}button{transition:background .15s,box-shadow .15s}button:disabled{opacity:.5;cursor:default}
 .app{display:grid;grid-template-columns:235px minmax(0,1fr);height:920px;max-height:96vh;min-height:640px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--paper)}aside{background:#142c32;color:#e5efeb;padding:28px 17px 18px;display:flex;flex-direction:column;overflow:auto}.brand{font-size:11px;letter-spacing:.16em;font-weight:800;color:#9fbfb3;margin:0 12px 14px}.brand-name{font-size:24px;line-height:1.15;font-weight:750;letter-spacing:-.8px;margin:0 12px 25px}.brand-name span{color:#92ccb5}.nav{display:flex;flex-direction:column;gap:6px}.nav-button{display:flex;align-items:center;text-align:left;gap:10px;width:100%;padding:12px 10px;border:1px solid transparent;border-radius:8px;background:transparent;color:#c5d6d3;font-size:13px;line-height:1.35}.nav-button:hover{background:#203e44}.nav-button[aria-current="page"]{background:#e8f4eb;color:#113e35;font-weight:750}.nav-number{opacity:.6;font-size:11px;font-variant-numeric:tabular-nums}.aside-bottom{margin-top:auto;padding:28px 10px 0}.progress-label{display:flex;justify-content:space-between;font-size:12px;color:#b5cbc3}.progress-track{height:5px;border-radius:10px;background:#325057;margin:10px 0 17px}.progress-fill{background:#91d5b6;height:100%;width:0;border-radius:10px;transition:width .2s}.aside-button{width:100%;text-align:left;background:transparent;color:#c5d6d3;border:1px solid #446069;border-radius:7px;padding:9px 10px;font-size:12px;margin:4px 0}.aside-button:hover{background:#24424a}.aside-fine{font-size:10px;color:#9cb7b0;line-height:1.5;margin:10px 0}
@@ -10,11 +10,136 @@
 @media print{.app{display:block;height:auto;max-height:none;border:0}aside,.topbar,.pager,.copy,.complete,.download,.toast,.skip-link{display:none!important}.scroller{overflow:visible}article{max-width:none;padding:0}.step{break-inside:avoid}.prompt pre{white-space:pre-wrap}.table-wrap{overflow:visible}h1{font-size:30px}}
 .file-control{display:inline-flex;align-items:stretch;max-width:100%}.file-control .download{border-radius:6px 0 0 6px}.file-preview{border:1px solid #b7d1c3;border-left:0;border-radius:0 6px 6px 0;background:#fff;color:#246246;padding:7px 10px;font-size:11px}.file-preview:hover{background:#e2f1e7}.dialog-actions{display:flex;gap:8px;align-items:center}@media print{.file-control{display:none!important}}.nav{min-height:0;overflow-y:auto;flex:1}.aside-bottom{flex-shrink:0}@media(min-width:591px){.brand-name{font-size:21px;margin-bottom:16px}.nav{gap:3px}.nav-button{padding:8px;font-size:12px;line-height:1.2}}@media(max-width:590px){.nav{flex:none;overflow-y:hidden;overflow-x:auto}.topbar .tag{font-size:9px}}
 .table-hint{display:none}.table-wrap.wide table{min-width:570px}.table-wrap.wide td,.table-wrap.wide th{white-space:nowrap}@media(max-width:590px){.table-hint{display:block}}
+:root{--sans:Inter,"Segoe UI",Roboto,Arial,sans-serif;--mono:"IBM Plex Mono",Consolas,"Liberation Mono",monospace;--display:var(--sans);--rail:248px;--radius:12px;--teal:var(--accent);--teal-light:var(--soft);--violet:var(--accent);--orange:var(--accent);color-scheme:light}
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--ink);font:16px/1.58 var(--sans);min-width:0}
+button,a,input,summary{touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.app{display:block;min-height:100vh;height:auto;max-height:none;overflow:visible;border:0;border-radius:0;background:var(--bg)}
+.main-wrap,.scroller{display:block;overflow:visible}
+.skip-link{position:fixed;left:8px;top:-100px;z-index:25}.skip-link:focus{top:8px}
+.topbar{height:auto;min-height:66px;background:var(--paper);color:var(--ink);border-color:var(--line);padding:10px max(5vw,16px);font-size:13px;gap:14px}
+.brand-home,.menu{border:0;color:inherit;background:transparent;font:inherit;min-height:44px}
+.brand-home{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:800;letter-spacing:-.06em;padding:0}
+.brand-home span{font-size:13px;letter-spacing:0;font-weight:500;color:var(--muted);border-left:1px solid var(--line);padding-left:12px;margin-left:4px}
+.brand-symbol{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;color:var(--on);background:var(--accent);font:700 19px/1 var(--mono);letter-spacing:-.12em;padding-right:3px}
+.menu{border:1px solid var(--line);border-radius:8px;padding:8px 14px;display:inline-flex;align-items:center;gap:9px;font-weight:650;font-size:13px}
+.menu i,.menu i:before,.menu i:after{width:15px;height:2px;background:currentColor;display:block}.menu i{position:relative}.menu i:before,.menu i:after{content:"";position:absolute;left:0;top:-5px}.menu i:after{top:5px}
+#current-label{margin-left:auto;color:var(--muted);font:12px/1.4 var(--mono);text-align:right}
+aside{display:none;background:var(--paper);border-right:1px solid var(--line);color:var(--ink);position:fixed;inset:0 auto 0 0;width:min(330px,90vw);z-index:20;padding:20px;overflow:auto;overscroll-behavior:contain}
+aside.open{display:flex}aside .brand-name,aside .brand{display:none}
+.nav-caption{display:flex;align-items:center;justify-content:space-between;font-weight:750;margin:0 0 14px}
+.nav-close{color:inherit;background:transparent;border:1px solid var(--line);border-radius:7px;min-width:44px;min-height:44px;font-size:22px}
+.nav{display:block;flex:0 0 auto;overflow:visible;min-height:auto}
+.nav-button{width:100%;white-space:normal;padding:11px 10px;min-height:40px;border-radius:6px;color:var(--muted);font:500 13px/1.35 var(--sans)}
+.nav-number{font:11px var(--mono);opacity:1;color:var(--muted)}
+.nav-button:hover,.nav-button[aria-current="page"]{color:var(--ink);background:var(--soft)}
+.aside-bottom{display:block;margin:20px 0 0;padding:16px 0 0;border-top:1px solid var(--line)}
+.progress-label,.aside-fine{color:var(--muted)}.progress-track{background:var(--line)}.progress-fill{background:var(--accent)}
+.aside-button,.aside-button:hover{background:var(--paper);color:var(--ink);border-color:var(--line);min-height:40px}
+.scrim{position:fixed;inset:0;background:#111a;z-index:19;border:0;width:100%;height:100%}.scrim[hidden]{display:none}
+article{width:min(100%,1330px);max-width:1330px;margin:auto;padding:clamp(20px,3.8vw,60px) max(5vw,16px) 48px;overflow-wrap:break-word}
+body:not(.home) article{max-width:1040px}
+h1,h2,.hero h1{font-family:var(--display);color:var(--ink)}
+h1{font-size:clamp(32px,5vw,64px);letter-spacing:-.055em;line-height:1.04}
+.eyebrow,.card-no,.kicker{color:var(--accent);letter-spacing:.11em;font:650 11px/1.4 var(--mono);text-transform:uppercase}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;align-items:stretch;min-width:0}
+.hero-copy{align-self:center;min-width:0}
+.hero h1{font-size:clamp(45px,6.3vw,90px);line-height:.98;font-weight:650;letter-spacing:-.065em;margin:19px 0}
+.hero h1 em{color:var(--accent);font-weight:inherit}
+.hero .lead{max-width:38em;font-size:clamp(15px,1.3vw,18px);color:var(--muted);line-height:1.5;margin:0}
+.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:24px}
+.cta{border:0;border-radius:var(--radius);background:var(--accent);color:var(--on);min-height:46px;padding:10px 20px;font:700 14px var(--sans)}
+.cta:after{content:" →";margin-left:7px}.progress-mini{font:12px var(--mono);color:var(--muted)}
+.home .route{margin:28px 0}
+.catalog-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:36px 0 16px}
+.catalog-head h2{margin:0;font:650 clamp(25px,3vw,40px)/1.1 var(--display);letter-spacing:-.05em}
+.catalog-head span{font:12px var(--mono);color:var(--muted)}
+.lesson-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 26px}
+.lesson-card{position:relative;border:1px solid var(--line);background:var(--paper);border-radius:var(--radius);padding:20px;min-width:0;box-shadow:none}
+.lesson-card:hover{border-color:var(--accent);background:var(--soft)}
+.lesson-card h2{font-size:clamp(19px,1.8vw,26px);font-weight:650;letter-spacing:-.04em;margin:14px 0 2px}
+.lesson-card p{color:var(--muted);margin:7px 0 18px;font-size:14px;line-height:1.45}
+.card-link{color:var(--accent);font:650 12px var(--sans)}
+.route,.formula,.note,.note.success,.note.warn,.metrics>div,.budget,.prompt,.prompt-head,.step-heading,.plain-pre,th,tbody tr:nth-child(even),code{background:var(--soft);border-color:var(--line);color:var(--ink)}
+.route,.formula{border-left-color:var(--accent)}.prompt pre,.step-heading h2,.plain-pre{color:var(--ink)}
+.step,dialog,dialog textarea,.download,.file-preview,.copy,.step-number,.pager button,.budget input{background:var(--paper);border-color:var(--line);color:var(--ink)}
+.step{border-radius:var(--radius)}.step-heading{border-color:var(--line)}.step.done .step-number,.pager button.next,dialog button{background:var(--accent);color:var(--on)}
+.copy:hover,.download:hover,.file-preview:hover{background:var(--soft);color:var(--ink)}.note.success{border-left:4px solid var(--accent)}.note.warn{border-left:4px solid var(--warn)}
+.model,.model.human,.model.astra{color:var(--ink);background:var(--paper);border:1px solid var(--line)}
+td,th{border-color:var(--line)}.page-foot,.small,.complete{color:var(--muted)}code,pre{font-family:var(--mono)}
+.complete,.copy,.file-preview,.download,summary{min-height:40px}.copy,.download,.file-preview{font-size:13px}
+.table-wrap{max-width:100%}.step-content,.step-heading>div{min-width:0}.prompt pre,.plain-pre{font-size:13px}.progress-mini,.card-no{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+@media(max-width:900px){.lesson-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){
+.topbar{min-height:56px;padding:6px 16px}.brand-home{font-size:20px}.brand-home span{display:none}.brand-symbol{width:29px;height:29px;font-size:16px}.menu{margin-left:auto}#current-label{display:none}
+article{padding:20px 16px 38px}.hero{grid-template-columns:1fr}.hero h1{font-size:clamp(44px,9vw,66px)}.hero .lead{max-width:38em}.actions{margin-top:16px}
+.lesson-grid{grid-template-columns:1fr}.lesson-card{padding:18px}.lesson-card h2{font-size:23px}
+.catalog-head{margin:26px 0 14px}.step-heading{gap:8px;padding:13px 10px}.complete span{display:none}.complete{flex:0 0 32px;justify-content:center}.complete input{width:19px;height:19px}
+.step-content{padding:6px 12px 16px}.copy,.download,.file-preview{min-height:44px} .metrics{grid-template-columns:repeat(auto-fit,minmax(122px,1fr))}.budget{grid-template-columns:1fr}
+.table-hint{display:block}.aside-bottom{display:block}.nav{overflow:visible}.file-control .download{min-width:0;overflow-wrap:anywhere}.dialog-actions{flex-wrap:wrap}.pager button{min-width:0}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+@media print{.topbar,aside,.scrim,.actions,.art,.filters{display:none!important}.app,.main-wrap,article{display:block!important;margin:0!important;padding:0!important;color:black;background:white}.hero{display:block}}
+:root{--bg:#f4f3fc;--paper:#fff;--ink:#251a43;--muted:#5e566d;--line:#d9d3e6;--accent:#5630bd;--on:white;--soft:#ebe6ff;--focus:#ab2c52;--warn:#c66d28;--radius:16px}
+.topbar{background:var(--bg)}.brand-symbol{border-radius:45% 45% 45% 12%;transform:rotate(-6deg)}
+.hero{background:#4b2daf;color:#fff;position:relative;overflow:hidden;border-radius:28px;gap:8px;padding:clamp(22px,4vw,54px);grid-template-columns:1.1fr .9fr}
+.hero h1,.hero .kicker{color:#fff}.hero h1{font-weight:800;font-size:clamp(44px,5.8vw,82px);letter-spacing:-.07em}.hero h1 em{font-style:normal;color:#e3fa89}.hero .lead,.hero .progress-mini{color:#f1ecff}.hero .cta{background:#e3fa89;color:#241440;border-radius:99px}
+.deck{position:relative;align-self:center;width:100%;max-width:380px;justify-self:center;aspect-ratio:1.4;isolation:isolate}
+.ticket{position:absolute;inset:18% 12%;border-radius:14px;background:#d6c5ff;transform:rotate(-18deg) translate(-7%,-8%);box-shadow:0 12px 16px #21104b38}
+.ticket:nth-child(2){background:#ffad90;transform:rotate(9deg) translate(5%,2%)}
+.ticket:last-child{display:flex;align-items:center;justify-content:center;gap:9%;background:#e3fa89;color:#2d1f4d;transform:rotate(-7deg);border:1px solid #2414401c}
+.ticket:last-child:before{content:"";width:13%;height:65%;border-right:2px dashed #7e8356}
+.ticket:last-child b{font:800 clamp(45px,6.7vw,99px)/1 var(--sans);letter-spacing:-.09em}
+.ticket:last-child small{writing-mode:vertical-rl;font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 17px}.filter{color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:8px 14px;min-height:42px;font:600 13px var(--sans)}.filter[aria-pressed=true]{color:white;background:#31224d;border-color:#31224d}
+.lesson-card{border:0;border-radius:18px;background:var(--card);min-height:180px;padding:23px}.lesson-card:hover{background:var(--card);box-shadow:inset 0 0 0 2px var(--accent)}
+.lesson-card:nth-child(-n+3){--card:#e1d7fe}.lesson-card:nth-child(n+4):nth-child(-n+6){--card:#fff0b8}.lesson-card:nth-child(n+7){--card:#c8eddd}
+.lesson-card .card-no,.lesson-card .card-link{color:#40305f}.lesson-card h2{font-weight:760}.lesson-card p{color:#51485e}.home .route{border-radius:14px;border:0}.step{border-radius:18px}
+@media(max-width:680px){.hero{grid-template-columns:1fr;padding:22px;border-radius:20px}.deck{aspect-ratio:2.2;max-width:275px}.ticket{inset:13% 14%}.filters{gap:5px}.filter{min-height:44px;padding:7px 11px}.lesson-card{min-height:150px}}
+.lesson-location{
+ position:sticky;top:0;z-index:6;background:var(--paper);border-block:1px solid var(--line);
+ box-shadow:0 6px 16px #28174c0a;
+}
+.location-inner{
+ display:grid;grid-template-columns:auto minmax(0,.88fr) minmax(0,1.35fr) auto;align-items:center;
+ gap:clamp(12px,2.1vw,32px);max-width:1180px;margin:auto;padding:8px clamp(16px,4vw,48px);
+}
+.location-home{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:13px;font-weight:650;text-decoration:none}
+.location-picker{position:relative;display:grid;align-content:center;min-height:48px;min-width:0;padding:3px 25px 3px 12px;border-left:1px solid var(--line);border-radius:3px}
+.location-picker:after{content:"";position:absolute;right:9px;top:50%;width:6px;height:6px;border:solid var(--accent);border-width:0 1.5px 1.5px 0;transform:translateY(-65%) rotate(45deg);pointer-events:none}
+.location-picker:hover,.location-picker:focus-within{background:var(--soft)}
+.location-picker:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+.location-picker select{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;opacity:0;font:16px var(--sans)}
+.location-label{font:650 11px/1.3 var(--mono);color:var(--accent)}
+.location-title{display:block;color:var(--ink);font:650 14px/1.32 var(--sans);margin-top:3px}
+.step-shortcuts{display:flex;gap:4px}
+.step-shortcuts button{border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);min-width:35px;height:40px;padding:0 7px;font:650 14px var(--sans)}
+.step-shortcuts [aria-current="step"]{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.step-shortcuts button.is-done:after{content:"✓";font-size:10px;vertical-align:super}
+body.in-lesson :is(.step,.step input,.step button,.step summary){scroll-margin-top:var(--lesson-offset,80px)}
+@media(max-width:1050px){.location-inner{grid-template-columns:auto minmax(0,1fr) minmax(0,1.45fr)}.step-shortcuts{display:none}}
+@media(max-width:680px){
+ .location-inner{grid-template-columns:minmax(0,1fr) auto;gap:0 8px;padding:4px 12px 6px}
+ .location-home{grid-column:2;grid-row:1;font-size:12px}
+ .lesson-picker{grid-column:1;grid-row:1}
+ .step-picker{grid-column:1/-1;grid-row:2;background:var(--bg);border-radius:7px}
+ .location-picker{display:flex;align-items:center;gap:8px;min-height:44px;padding:5px 21px 5px 7px;border:0}
+ .location-label{flex-shrink:0;font-size:10px}
+ .location-title{margin:0;font-size:13px}
+}
+@media print{.lesson-location{display:none!important}}
 </style></head>
-<body><a class="skip-link" href="#content">Перейти к уроку</a><div class="app">
-<aside><div class="brand">WILDBERRIES · ПРАКТИКУМ</div><div class="brand-name">Codex <br><span>для селлера</span></div><nav class="nav" id="nav" aria-label="Разделы практикума"></nav><div class="aside-bottom"><div class="progress-label"><span>Пройдено шагов</span><span id="progress-text">0 / 45</span></div><div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div><button class="aside-button" id="export-html">↓ Весь гайд · HTML</button><button class="aside-button" id="export-prompts">↓ Все промпты · TXT</button><button class="aside-button" id="reset-progress">Сбросить отметки</button><p class="aside-fine">Отметки хранятся в этом браузере, если среда разрешает локальное хранение.</p></div></aside>
-<div class="main-wrap"><div class="topbar"><span id="current-label">00 / Как проходить</span><span class="tag">SOL · ASTRA по условию</span></div><main class="scroller" id="scroller"><article id="content"></article></main></div></div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div><dialog id="copy-dialog" aria-label="Копирование промпта"><p id="dialog-title">Скопируйте выделенный текст вручную.</p><textarea id="manual-copy" readonly aria-label="Текст промпта"></textarea><div class="dialog-actions"><button id="copy-dialog-text">Копировать текст</button><button id="close-dialog">Закрыть</button></div></dialog>
+<body data-theme="atlas"><a class="skip-link" href="#content">Перейти к уроку</a><div class="app">
+<aside id="course-menu" aria-label="Оглавление"><div class="nav-caption">Содержание<button id="close-nav" class="nav-close" aria-label="Закрыть содержание">×</button></div><div class="brand">WILDBERRIES · ПРАКТИКУМ</div><div class="brand-name">Codex <br><span>для селлера</span></div><nav class="nav" id="nav" aria-label="Разделы практикума"></nav><div class="aside-bottom"><div class="progress-label"><span>Пройдено шагов</span><span id="progress-text">0 / 45</span></div><div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div><button class="aside-button" id="export-html">↓ Весь гайд · HTML</button><button class="aside-button" id="export-prompts">↓ Все промпты · TXT</button><button class="aside-button" id="reset-progress">Сбросить отметки</button><p class="aside-fine">Отметки хранятся в этом браузере, если среда разрешает локальное хранение.</p></div></aside>
+<div class="main-wrap"><div class="topbar"><button class="brand-home" data-go="start" aria-label="На главную практикума"><i class="brand-symbol" aria-hidden="true">›_</i>Codex<span>Практикум для селлера</span></button><span id="current-label"></span><button id="menu" class="menu" aria-controls="course-menu" aria-expanded="false"><i aria-hidden="true"></i>Содержание</button></div><nav id="lesson-location" class="lesson-location" aria-label="Навигация по уроку" hidden><div class="location-inner">
+<a href="#start" class="location-home" data-go="start">← Каталог</a>
+<label class="location-picker lesson-picker"><span class="location-label" id="lesson-position"></span><span class="location-title" id="lesson-name"></span><select id="choose-lesson" aria-label="Перейти к уроку"></select></label>
+<label class="location-picker step-picker"><span class="location-label" id="step-position"></span><span class="location-title" id="step-name"></span><select id="choose-step" aria-label="Перейти к шагу"></select></label>
+<div id="step-shortcuts" class="step-shortcuts" role="group" aria-label="Шаги урока"></div>
+</div></nav><main class="scroller" id="scroller"><article id="content"></article></main></div></div>
+<button class="scrim" id="scrim" hidden tabindex="-1" aria-label="Закрыть содержание"></button><div class="toast" id="toast" role="status" aria-live="polite"></div><dialog id="copy-dialog" aria-label="Копирование промпта"><p id="dialog-title">Скопируйте выделенный текст вручную.</p><textarea id="manual-copy" readonly aria-label="Текст промпта"></textarea><div class="dialog-actions"><button id="copy-dialog-text">Копировать текст</button><button id="close-dialog">Закрыть</button></div></dialog>
 <noscript><p>Для интерактивного гайда включите JavaScript. Страница содержит учебные CSV/TXT, промпты и контрольные значения.</p></noscript>
 <script>
 "use strict";
@@ -22,7 +147,7 @@ const GUIDE = {"prompts":[{"title":"Проверить готовность ср
 let completed = {};
 let active = "start";
 let toastTimer;
-try { completed = JSON.parse(localStorage.getItem("seller-guide-progress-v1") || "{}"); } catch (_) {}
+try { completed = JSON.parse(localStorage.getItem("wb-preview-atlas-v13") || "{}"); } catch (_) {}
 if (!completed || typeof completed !== "object" || Array.isArray(completed)) completed = {};
 const knownSteps = new Set(GUIDE.sections.flatMap(s=>Array.from(s.html.matchAll(/data-check="([^"]+)"/g),m=>m[1])));
 completed = Object.fromEntries(Object.entries(completed).filter(([key,val])=>knownSteps.has(key)&&val===true));
@@ -35,6 +160,8 @@ function notify(message) {
 }
 function updateProgress() {
  const n=Object.values(completed).filter(Boolean).length;
+ syncStepMarks();
+ refreshHome();
  $("progress-text").textContent=n+" / "+knownSteps.size;
  $("progress-fill").style.width=(n/knownSteps.size*100)+"%";
  document.querySelectorAll("[data-check]").forEach(input=>{
@@ -42,7 +169,8 @@ function updateProgress() {
    input.closest(".step").classList.toggle("done",input.checked);
  });
 }
-function render(id,focus=false) {
+function render(id) {
+ drawer(false);
  const index=GUIDE.sections.findIndex(s=>s.id===id);
  const section=GUIDE.sections[index<0?0:index];
  const i=GUIDE.sections.indexOf(section);
@@ -52,15 +180,12 @@ function render(id,focus=false) {
  const next=i<GUIDE.sections.length-1?'<button class="next" data-go="'+GUIDE.sections[i+1].id+'">'+GUIDE.sections[i+1].short+' →</button>':'<button class="next" data-go="start">К началу ↑</button>';
  $("content").innerHTML=section.html+'<div class="pager">'+previous+next+'</div><div class="page-foot">Учебные данные · Проверяйте результат по контрольным значениям · 06.12.2026</div>';
  $("current-label").textContent=section.label+" / "+section.title;
+ presentSection();
+ buildLessonLocation(section);
  $("scroller").scrollTop=0;
+ window.scrollTo(0,0);
  updateProgress();
  if(active==="daily") calculateBudget();
- if(focus) {
-   const heading=$("content").querySelector("h1");
-   heading.tabIndex=-1;
-   heading.focus({preventScroll:true});
- }
- try { history.replaceState(null,"","#"+section.id); } catch (_) {}
 }
 async function copyPrompt(index) {
  const data=GUIDE.prompts[index];
@@ -135,7 +260,10 @@ function calculateBudget() {
 }
 document.addEventListener("click",event=>{
  const go=event.target.closest("[data-go]");
- if(go){render(go.dataset.go,true);return;}
+ if(go){
+   if(go.tagName==="A"&&(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey))return;
+   event.preventDefault();drawer(false);navigate(go.dataset.go);return;
+ }
  const copy=event.target.closest("[data-copy]");
  if(copy){copyPrompt(Number(copy.dataset.copy));return;}
  const file=event.target.closest("[data-file]");
@@ -149,7 +277,7 @@ document.addEventListener("click",event=>{
  }
  if(event.target.closest("#reset-progress")){
    completed={};
-   try{localStorage.removeItem("seller-guide-progress-v1");}catch(_){}
+   try{localStorage.removeItem("wb-preview-atlas-v13");}catch(_){}
    updateProgress();notify("Отметки шагов сброшены");
  }
  if(event.target.closest("#close-dialog"))$("copy-dialog").close();
@@ -163,18 +291,228 @@ document.addEventListener("click",event=>{
 document.addEventListener("change",event=>{
  if(event.target.matches("[data-check]")){
    completed[event.target.dataset.check]=event.target.checked;
-   try{localStorage.setItem("seller-guide-progress-v1",JSON.stringify(completed));}catch(_){}
+   try{localStorage.setItem("wb-preview-atlas-v13",JSON.stringify(completed));}catch(_){}
    updateProgress();
  }
 });
 document.addEventListener("input",event=>{
  if(["remaining","reserve","days"].includes(event.target.id))calculateBudget();
 });
-window.addEventListener("hashchange",()=>{
- const id=location.hash.slice(1)||"start";
- if(GUIDE.sections.some(s=>s.id===id))render(id);
-});
+
 $("toast").classList.remove("show");
 if($("copy-dialog").open)$("copy-dialog").close();
-render(location.hash.slice(1)||"start");
+const theme = document.body.dataset.theme;
+const names = {edition:"Codex для<br><em>селлера.</em>",workbench:"Практикум<br><em>в Codex.</em>",atlas:"Codex для<br><em>селлера WB.</em>"};
+const art = {edition:'<figure class="art photo" role="img" aria-label="Крафтовые коробки, тишью и упаковочная лента"></figure>',workbench:'<canvas class="art blueprint" width="600" height="400" aria-hidden="true"></canvas>',atlas:'<div class="art deck" aria-hidden="true"><i class="ticket"></i><i class="ticket"></i><div class="ticket"><b>09</b><small>уроков</small></div></div>'};
+const categories = ["Все уроки","Текст и факты","Сверка и расчёт","Решения и исключения"];
+const desktopRail = matchMedia("(min-width:1051px)");
+function drawer(open, restoreFocus=false){
+ const side=document.querySelector("aside");
+ side.classList.toggle("open",open);
+ $("menu").setAttribute("aria-expanded",String(open));
+ $("scrim").hidden=!open;
+ document.querySelector(".main-wrap").inert=open;
+ if(open)$("close-nav").focus();
+ else if(restoreFocus)$("menu").focus();
+}
+function drawBox(canvas){
+ const c=canvas.getContext("2d");if(!c)return;
+ const path=(p,col,w=2,fill="")=>{
+   c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));
+   if(fill){c.closePath();c.fillStyle=fill;c.fill();}
+   c.lineWidth=w;c.strokeStyle=col;c.lineJoin="round";c.stroke();
+ };
+ const mint="#a3efcd",dim="#739d91";
+ path([[121,132],[305,62],[478,135],[290,211],[121,132]],mint,3,"#244c42");
+ path([[121,132],[290,211],[290,344],[121,257],[121,132]],mint,3,"#193a35");
+ path([[290,211],[478,135],[478,261],[290,344],[290,211]],mint,3,"#255044");
+ path([[188,164],[376,92],[406,104],[219,180],[219,219],[188,203],[188,164]],mint,2,"#537d66");
+ for(let i=0;i<7;i++)path([[350+i*6,258-i*2.7],[350+i*6,283-i*2.7]],mint,i%2?2:4);
+ c.setLineDash([6,8]);path([[95,143],[95,269],[274,358]],dim);path([[309,360],[501,273],[501,145]],dim);c.setLineDash([]);
+ for(const [x,y] of [[85,68],[502,65],[83,325],[503,325]]){
+  path([[x-8,y],[x+8,y]],dim);path([[x,y-8],[x,y+8]],dim);
+ }
+}
+function refreshHome(){
+ const btn=$("continue-course");if(!btn)return;
+ const lessons=GUIDE.sections.slice(1,10);
+ const unfinished=lessons.find(s=>Array.from(s.html.matchAll(/data-check="([^"]+)"/g)).some(m=>!completed[m[1]]));
+ const n=Object.values(completed).filter(Boolean).length;
+ btn.dataset.go=(unfinished||lessons[0]).id;
+ btn.textContent=n===0?"Начать первый урок":unfinished?"Продолжить обучение":"Повторить первый урок";
+ $("mini-count").textContent=n+" / "+knownSteps.size+" шагов";
+}
+function presentSection(){
+ const home=active==="start";document.body.classList.toggle("home",home);
+ if(!home)return;
+ const content=$("content"),lead=content.querySelector(".lead"),grid=content.querySelector(".lesson-grid");
+ const hero=document.createElement("section");hero.className="hero";
+ hero.innerHTML='<div class="hero-copy"><div class="kicker">Практикум · Wildberries</div><h1>'+names[theme]+'</h1><p class="lead"></p><div class="actions"><button class="cta" id="continue-course"></button><span class="progress-mini" id="mini-count"></span></div></div>'+art[theme];
+ hero.querySelector(".lead").textContent=lead.textContent;
+ content.querySelector(".eyebrow").remove();content.querySelector("h1").remove();lead.replaceWith(hero);
+ if(theme==="workbench")drawBox(hero.querySelector("canvas"));
+ const route=content.querySelector(".route");grid.after(route);
+ const head=document.createElement("div");head.className="catalog-head";head.innerHTML='<h2>Программа практикума</h2><span>9 уроков</span>';grid.before(head);
+ const cards=Array.from(grid.querySelectorAll(".lesson-card"));
+ if(theme==="workbench"){
+  cards.forEach((card,i)=>{card.querySelector(".card-no").textContent=String(i+1).padStart(2,"0");card.querySelector(".card-link").textContent="→";});
+ }else if(theme==="atlas"){
+  const filters=document.createElement("div");filters.className="filters";filters.setAttribute("role","group");filters.setAttribute("aria-label","Темы уроков");
+  categories.forEach((label,i)=>{
+   const b=document.createElement("button");b.className="filter";b.setAttribute("aria-pressed",String(i===0));b.textContent=label;
+   b.addEventListener("click",()=>{
+     Array.from(filters.children).forEach(item=>item.setAttribute("aria-pressed",String(item===b)));
+     cards.forEach((card,j)=>card.hidden=i!==0&&Math.floor(j/3)!==i-1);
+     head.lastElementChild.textContent=i===0?"9 уроков":"3 урока";
+   });filters.append(b);
+  });grid.before(filters);
+ }
+ refreshHome();
+}
+$("menu").addEventListener("click",()=>drawer(true));
+$("close-nav").addEventListener("click",()=>drawer(false,true));
+$("scrim").addEventListener("click",()=>drawer(false,true));
+window.addEventListener("resize",()=>{if(theme==="workbench"&&desktopRail.matches&&document.querySelector("aside").classList.contains("open"))drawer(false);});
+document.addEventListener("keydown",event=>{
+ const side=document.querySelector("aside");if(!side.classList.contains("open"))return;
+ if(event.key==="Escape"){drawer(false,true);return;}
+ if(event.key==="Tab"){
+  const buttons=Array.from(side.querySelectorAll("button")).filter(b=>b.offsetWidth>0);
+  if(event.shiftKey&&document.activeElement===buttons[0]){event.preventDefault();buttons[buttons.length-1].focus();}
+  else if(!event.shiftKey&&document.activeElement===buttons[buttons.length-1]){event.preventDefault();buttons[0].focus();}
+ }
+});
+drawer(false);
+
+const courseLessons = GUIDE.sections.filter(s=>s.html.includes('class="step"'));
+const lessonPicker = $("choose-lesson");
+const stepPicker = $("choose-step");
+const lessonBar = $("lesson-location");
+let didRender = false;
+let stepNodes = [];
+let currentStep = "";
+let scheduledScroll = 0;
+lessonPicker.replaceChildren();
+for(const lesson of courseLessons) lessonPicker.add(new Option(lesson.label+". "+lesson.short,lesson.id));
+
+function writeRoute(section,step,mode){
+ const hash="#"+section+(step?"/"+step:"");
+ if(location.hash===hash)return;
+ try {history[mode](null,"",hash);}
+ catch (_) {if(mode==="pushState")location.hash=hash;}
+}
+
+function markLocation(id){
+ currentStep=id;
+ const index=stepNodes.findIndex(el=>el.id===id);
+ stepPicker.value=id;
+ $("step-position").textContent=index<0?"Обзор":"Шаг "+(index+1)+" из "+stepNodes.length;
+ $("step-name").textContent=index<0?"Начало урока":stepNodes[index].querySelector("h2").textContent;
+ for(const button of $("step-shortcuts").children){
+   if(button.dataset.step===id)button.setAttribute("aria-current","step");
+   else button.removeAttribute("aria-current");
+ }
+}
+
+function syncStepMarks(){
+ stepNodes.forEach((step,i)=>{
+   const key=step.querySelector("[data-check]").dataset.check;
+   const done=!!completed[key];
+   const title=(i+1)+". "+step.querySelector("h2").textContent;
+   const button=$("step-shortcuts").children[i];
+   button.classList.toggle("is-done",done);
+   button.title=title+(done?" — пройден":"");
+   button.setAttribute("aria-label",button.title);
+   stepPicker.options[i+1].text=title+(done?" ✓":"");
+ });
+}
+
+function buildLessonLocation(section){
+ stepNodes=Array.from($("content").querySelectorAll(".step"));
+ const hasSteps=stepNodes.length>0;
+ lessonBar.hidden=!hasSteps;
+ document.body.classList.toggle("in-lesson",hasSteps);
+ document.title=(hasSteps?section.short+" · ":"")+"Каталог · Codex для селлера Wildberries";
+ if(!hasSteps){currentStep="";return;}
+ lessonPicker.value=section.id;
+ $("lesson-position").textContent="Урок "+(courseLessons.indexOf(section)+1)+" из "+courseLessons.length;
+ $("lesson-name").textContent=section.short;
+ stepPicker.replaceChildren(new Option("Начало урока",""));
+ $("step-shortcuts").replaceChildren();
+ stepNodes.forEach((el,i)=>{
+   stepPicker.add(new Option("",el.id));
+   const b=document.createElement("button");
+   b.type="button";b.dataset.step=el.id;b.textContent=i+1;
+   $("step-shortcuts").append(b);
+ });
+ markLocation("");
+}
+
+function trackScroll(){
+ if(scheduledScroll||!stepNodes.length)return;
+ scheduledScroll=requestAnimationFrame(()=>{
+   scheduledScroll=0;
+   if(!stepNodes.length)return;
+   const line=lessonBar.getBoundingClientRect().bottom+16;
+   let id="";
+   for(const step of stepNodes){
+      if(step.getBoundingClientRect().top>line)break;
+      id=step.id;
+   }
+   if(id!==currentStep){
+      markLocation(id);
+      writeRoute(active,id,"replaceState");
+   }
+ });
+}
+
+function jumpToStep(id,focus=false){
+ const step=stepNodes.find(el=>el.id===id);
+ const heading=step?step.querySelector("h2"):$("content").querySelector("h1");
+ markLocation(step?step.id:"");
+ const top=step?window.scrollY+step.getBoundingClientRect().top-lessonBar.offsetHeight-9:0;
+ window.scrollTo(0,Math.max(0,top));
+ if(focus){heading.tabIndex=-1;heading.focus({preventScroll:true});}
+}
+
+function navigate(section,step="",mode="pushState",focus=true){
+ const target=GUIDE.sections.find(s=>s.id===section)||GUIDE.sections[0];
+ if(active!==target.id||!didRender){
+   render(target.id);didRender=true;
+ }
+ if(stepNodes.length)jumpToStep(step,focus);
+ else{
+   window.scrollTo(0,0);
+   if(focus){const h=$("content").querySelector("h1");h.tabIndex=-1;h.focus({preventScroll:true});}
+ }
+ writeRoute(target.id,currentStep,mode);
+}
+
+function openHash(focus=false){
+ const [id,step]=location.hash.slice(1).split("/");
+ if(id==="content"){if(!didRender)navigate("start","","replaceState",false);return;}
+ navigate(id||"start",step||"","replaceState",focus);
+}
+lessonPicker.addEventListener("change",()=>navigate(lessonPicker.value));
+stepPicker.addEventListener("change",()=>navigate(active,stepPicker.value));
+$("step-shortcuts").addEventListener("click",event=>{
+ const button=event.target.closest("[data-step]");
+ if(button)navigate(active,button.dataset.step);
+});
+window.addEventListener("scroll",trackScroll,{passive:true});
+window.addEventListener("resize",trackScroll);
+if("ResizeObserver" in window){
+ new ResizeObserver(()=>{
+   if(!lessonBar.hidden)document.body.style.setProperty("--lesson-offset",(lessonBar.offsetHeight+12)+"px");
+ }).observe(lessonBar);
+}
+if("scrollRestoration" in history)history.scrollRestoration="manual";
+document.querySelector(".skip-link").addEventListener("click",event=>{
+ event.preventDefault();
+ const heading=$("content").querySelector("h1");
+ heading.tabIndex=-1;heading.focus({preventScroll:true});window.scrollTo(0,0);
+});
+window.addEventListener("hashchange",()=>openHash(true));
+
+openHash();
 </script></body></html>
